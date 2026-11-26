@@ -1,26 +1,303 @@
-@import "tailwindcss";
-
+/* Paleta: chladný papír, inkoust, zvýrazňovač. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+  --paper: #f1f4f7;
+  --ink: #14213d;
+  --ink-soft: #4d5a70;
+  --rule: #cdd4de;
+  --marker: #ffd23f;
+  --link: #24479e;
+  --ok: #1f6b45;
+  --err: #a3271f;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --sans: "Schibsted Grotesk Variable", system-ui, sans-serif;
+  --serif: "Literata Variable", Georgia, serif;
+
+  --measure: 64ch;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --paper: #101a2e;
+    --ink: #e6ebf2;
+    --ink-soft: #a3aec0;
+    --rule: #2a3854;
+    --marker: #f2c230;
+    --link: #9db8ff;
+    --ok: #7fd4a4;
+    --err: #ff9a90;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-feature-settings: "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--marker);
+  color: #14213d;
+}
+
+a {
+  color: var(--link);
+  text-decoration-line: underline;
+  text-decoration-color: var(--marker);
+  text-decoration-thickness: 0.22em;
+  text-underline-offset: 0.12em;
+  text-decoration-skip-ink: none;
+}
+a:hover {
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--marker);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  background: var(--marker);
+  color: #14213d;
+  padding: 0.5rem 0.75rem;
+  z-index: 10;
+}
+.skip:focus { top: 0.75rem; }
+
+/* Header ---------------------------------------------------------------- */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 1.5rem var(--gutter);
+  max-width: 76rem;
+  margin: 0 auto;
+}
+.wordmark {
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.top nav a {
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.top nav a:hover { color: var(--ink); }
+.top nav .lang {
+  color: var(--ink);
+  text-decoration-line: underline;
+}
+
+main {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Hero: the bilingual statement is the one bold element on the page. ----- */
+.hero {
+  padding: clamp(4rem, 14vh, 9rem) 0 clamp(4rem, 10vh, 7rem);
+  border-bottom: 1px solid var(--rule);
+}
+.statement {
+  margin: 0;
+  max-width: 14ch;
+  font-size: clamp(2.75rem, 8.2vw, 6.75rem);
+  line-height: 0.98;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.gloss {
+  margin: 1.25rem 0 0;
+  max-width: 30ch;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--marker);
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 380;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.35;
+  color: var(--ink-soft);
+}
+.intro {
+  margin: clamp(2.5rem, 6vh, 4rem) 0 0;
+  max-width: 52ch;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+}
+
+/* Sections: heading in a side column on wide screens. ------------------ */
+.block {
+  display: grid;
+  gap: 1rem 3rem;
+  padding: clamp(3rem, 8vh, 5rem) 0;
+  border-bottom: 1px solid var(--rule);
+}
+@media (min-width: 54rem) {
+  .block { grid-template-columns: 13rem minmax(0, 1fr); }
+  .block > h2 { position: sticky; top: 1.5rem; align-self: start; }
+}
+.block > h2 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--ink-soft);
+  letter-spacing: 0;
+}
+.prose { max-width: var(--measure); }
+.prose p { margin: 0 0 1em; }
+.prose p:last-child { margin-bottom: 0; }
+
+/* Projects ------------------------------------------------------------- */
+.projects {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--measure);
+}
+.project {
+  padding: 0 0 2.25rem;
+  margin: 0 0 2.25rem;
+  border-bottom: 1px solid var(--rule);
+}
+.project:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.project p { margin: 0 0 0.6em; }
+.project-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+.project h3 {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  font-weight: 720;
+  letter-spacing: -0.02em;
+}
+.status {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.what {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.detail { color: var(--ink); }
+.stack {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.stack span { color: var(--ink); font-weight: 600; }
+
+/* Form ----------------------------------------------------------------- */
+.form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.75rem;
+}
+.field-row {
+  display: grid;
+  gap: 1.1rem;
+}
+@media (min-width: 36rem) {
+  .field-row { grid-template-columns: 1fr 1fr; }
+}
+.field {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.field input,
+.field textarea {
+  font: inherit;
+  font-weight: 400;
+  font-size: 1.0625rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--rule);
+  border-radius: 0;
+  padding: 0.5rem 0.1rem;
+  width: 100%;
+}
+.field textarea { resize: vertical; min-height: 8rem; border: 2px solid var(--rule); padding: 0.6rem 0.7rem; }
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--marker);
+}
+.form button {
+  justify-self: start;
+  font: inherit;
+  font-weight: 650;
+  color: #14213d;
+  background: var(--marker);
+  border: 0;
+  padding: 0.8rem 1.4rem;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.form button:hover { filter: brightness(0.95); }
+.form button:disabled { opacity: 0.6; cursor: progress; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.notice { margin: 0; font-weight: 550; }
+.notice-ok {
+  margin-top: 1.75rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--marker);
+  color: var(--ok);
+}
+.notice-err { color: var(--err); }
+
+/* Footer --------------------------------------------------------------- */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem var(--gutter) 3rem;
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+.bottom a { margin-left: auto; }
